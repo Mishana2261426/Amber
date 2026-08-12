@@ -1,0 +1,1913 @@
+@font-face {
+    font-family: "SF Pro Text";
+    src: url(../fonts/SFProText-Regular.ttf);
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "SF Pro Text";
+    src: url(../fonts/SFProText-Medium.ttf);
+    font-weight: 500;
+}
+
+@font-face {
+    font-family: "SF Pro Text";
+    src: url(../fonts/SFProText-Semibold.ttf);
+    font-weight: 600;
+}
+
+@font-face {
+    font-family: "SF Pro Text";
+    src: url(../fonts/SFProText-Bold.ttf);
+    font-weight: 700;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: "SF Pro Text";
+}
+
+html {
+    scroll-behavior: smooth;
+    min-height: 100%;
+    background: transparent;
+}
+
+body {
+    min-height: 100%;
+    background: transparent;
+    overflow-x: hidden;
+}
+
+#services,
+#portfolio,
+#team,
+#faq,
+#contact {
+    scroll-margin-top: 100px;
+}
+
+a, button, input[type="submit"] {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+button, input {
+    border: 0;
+    background-color: transparent;
+    color: inherit;
+    transition: 0.3s;
+    outline: 0;
+    width: fit-content;
+}
+
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container_fluid {
+    max-width: 1768px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header {
+    height: 100px;
+    color: #F9F9F9;
+    /* background-color: rgba(0, 0, 0, 0.86); */
+    position: fixed;
+    right: 0;
+    left: 0;
+    top: 0;
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: transform 0.6s ease, color 0.3s, background-color 0.3s, backdrop-filter 0.3s;
+}
+
+body._header-visible .header {
+    transform: translateY(0);
+}
+
+.header._wt {
+    color: #000;
+    background-color: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.header .container_fluid {
+    display: flex;
+    height: 100%;
+}
+
+.header-burger {
+    display: none;
+}
+
+.header-logo {
+    width: 34px;
+    height: 48px;
+    background-color: #fff;
+    mask-image: url(../img/header/header_logo_wt.svg);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-image: url(../img/header/header_logo_wt.svg);
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    transition: 0.3s;
+    margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+    .header-logo:hover {
+        background-color: #D65000;
+    }
+
+    .header._wt .header-logo:hover {
+        background-color: #D65000;
+    }
+}
+
+.header._wt .header-logo {
+    background-color: #000;
+}
+
+.header nav {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 36.5px;
+    margin-left: 128px;
+    color: inherit;
+    text-align: center;
+    font-family: "SF Pro Text";
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 36px;
+    letter-spacing: -0.9px;
+    text-transform: uppercase;
+}
+
+.header nav {
+    height: fit-content;
+}
+
+.header nav a:hover {
+    color: #D65000;
+}
+
+.banner {
+    height: 100vh;
+    min-height: 800px;
+    max-height: 1200px;
+    position: relative;
+    display: flex;
+    background-color: #000;
+}
+
+.banner-pic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 0;
+}
+
+.banner-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.banner-pic img.mob {
+    display: none;
+}
+
+.banner-cont {
+    margin-top: auto;
+    margin-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.banner-top,
+.banner-cont h1,
+.banner-bot {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+body._loaded .banner-top,
+body._loaded .banner-cont h1,
+body._loaded .banner-bot {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body._loaded .banner-cont h1 {
+    transition-delay: 0.12s;
+}
+
+body._loaded .banner-bot {
+    transition-delay: 0.24s;
+}
+
+.banner-top {
+    align-self: stretch;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+}
+
+.banner-cont h1 {
+    align-self: stretch;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 128px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 115.2px;
+    letter-spacing: -3.2px;
+    margin-bottom: 48px;
+    display: flex;
+    flex-direction: column;
+}
+
+.banner-cont h1 span {
+    color: #D65000;
+}
+
+.banner-bot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.banner-bot-text {
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    max-width: 490px;
+}
+
+.banner-bot-link {
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 2.8px;
+    text-align: center;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    box-sizing: border-box;
+    border-radius: 16777200px;
+    background: #D65000;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.banner-bot-link:hover {
+    background-color: #b84400;
+}
+
+.banner-bot-link::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background-image: url(../img/banner/arrow.svg);
+    background-size: 100% 100%;
+    display: flex;
+    transition: 0.3s;
+}
+
+.banner-bot-link:hover::after {
+    translate: 10px;
+}
+
+.about {
+    padding: 128px 0;
+    background-color: #FAFAFA;
+}
+
+.about .container {
+    display: flex;
+    gap: 96px;
+}
+
+.about-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.gr_text {
+    align-self: stretch;
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+}
+
+.about-side-pic {
+    height: 330.66px;
+    width: 248px;
+}
+
+.about-side-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+}
+
+.about .gr_text,
+.about-side-pic,
+.about-side-cont h2,
+.about-side-cont-bot-item {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about._visible .gr_text,
+.about._visible .about-side-pic,
+.about._visible .about-side-cont h2,
+.about._visible .about-side-cont-bot-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about._visible .about-side-pic {
+    transition-delay: 0.1s;
+}
+
+.about._visible .about-side-cont h2 {
+    transition-delay: 0.16s;
+}
+
+.about._visible .about-side-cont-bot-item:nth-child(1) {
+    transition-delay: 0.28s;
+}
+
+.about._visible .about-side-cont-bot-item:nth-child(2) {
+    transition-delay: 0.36s;
+}
+
+.about-side-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.about-side-cont h2 {
+    align-self: stretch;
+    color: #0A0A0A;
+    font-family: "SF Pro Text";
+    font-size: 58px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 75px;
+}
+
+.about-side-cont h2 span {
+    color: #D65000;
+}
+
+.about-side-cont-bot {
+    display: flex;
+    gap: 32px;
+}
+
+.about-side-cont-bot-item {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.about-side-cont-bot-item h3 {
+    align-self: stretch;
+    color: #0A0A0A;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+
+.about-side-cont-bot-item p {
+    align-self: stretch;
+    color: #525252;
+    font-family: "SF Pro Text";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 29.25px;
+}
+
+.services {
+    margin-top: 128px;
+}
+
+.services .title,
+.services .gr_text {
+    opacity: 0;
+    transform: translateY(48px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.services._visible .title,
+.services._visible .gr_text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.services._visible .gr_text {
+    transition-delay: 0.12s;
+}
+
+.title {
+    align-self: stretch;
+    color: #D65000;
+    font-family: "SF Pro Text";
+    font-size: 96px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 96px;
+    margin-bottom: 24px;
+}
+
+.services-cont {
+    margin-top: 80px;
+    display: flex;
+    flex-direction: column;
+}
+
+.services-item {
+    padding: 32px 0;
+    box-sizing: border-box;
+    border-top: 1px solid #E5E5E5;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 140px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: max-height 0.6s, border-color 0.6s, opacity 0.7s ease, transform 0.7s ease;
+}
+
+.services-item._visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.services-item:hover {
+    max-height: 300px;
+    border-color: #D65000;
+}
+
+.services-item-main {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.services-item-main-num {
+    color: #A1A1A1;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    transition: 0.3s;
+}
+
+.services-item:hover .services-item-main-num {
+    color: #D65000;
+}
+
+.services-item-main-icon {
+    border-radius: 16777200px;
+    border: 1px solid #D4D4D4;
+    min-width: 48px;
+    max-width: 48px;
+    height: auto;
+    aspect-ratio: 1/1;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.services-item:hover .services-item-main-icon {
+    background-color: #D65000;
+    border-color: #D65000;
+}
+
+.services-item-main-icon img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.services-item:hover .services-item-main-icon img {
+    display: none;
+}
+
+.services-item-main-icon img.active {
+    display: none;
+}
+
+.services-item:hover .services-item-main-icon img.active {
+    display: flex;
+}
+
+.services-item-main-title {
+    color: #0A0A0A;
+    font-family: "SF Pro Text";
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px;
+    transition: 0.3s;
+}
+
+.services-item:hover .services-item-main-title {
+    color: #D65000;
+}
+
+.services-item-main-plus {
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    width: 32px;
+    height: 32px;
+    border-radius: 16777200px;
+    border: 1px solid #D4D4D4;
+    margin-left: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    position: relative;
+}
+
+.services-item-main-plus::after {
+    content: '+';
+    position: absolute;
+    width: 13px;
+    height: 22px;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    margin: auto;
+}
+
+.services-item:hover .services-item-main-plus {
+    background-color: #D65000;
+    border-color: #D65000;
+    color: #fff;
+    transform: rotate(45deg);
+}
+
+.services-item-chip {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 16px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 24px;
+    margin-left: 70px;
+}
+
+.services-item-chip span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.services-item-chip span::after {
+    content: '·';
+    margin-top: 5px;
+}
+
+.services-item-chip span:last-child:after {
+    display: none;
+}
+
+.services-item-text {
+    margin-left: 70px;
+    max-width: 768px;
+    font-size: 18px;
+    color: #525252;
+    font-family: "SF Pro Text";
+    /* font-style: italic; */
+    font-weight: 400;
+    transition: 0.6s;
+    opacity: 0;
+}
+
+.services-item:hover .services-item-text {
+    opacity: 1;
+}
+
+.portfolio {
+    margin-top: 128px;
+}
+
+.portfolio .title,
+.portfolio .gr_text,
+.portfolio-item,
+.team .title,
+.team .gr_text,
+.team-item,
+.faq .title,
+.faq .gr_text,
+.faq-item,
+.footer-cont,
+.footer-add-item,
+.footer-bot {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.portfolio .title._visible,
+.portfolio .gr_text._visible,
+.portfolio-item._visible,
+.team .title._visible,
+.team .gr_text._visible,
+.team-item._visible,
+.faq .title._visible,
+.faq .gr_text._visible,
+.faq-item._visible,
+.footer-cont._visible,
+.footer-add-item._visible,
+.footer-bot._visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio .container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.portfolio-row {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-item {
+    /* max-height: 840px; */
+    position: relative;
+    padding: 96px 0 76px;
+    box-sizing: border-box;
+    /* aspect-ratio: 1920/840; */
+    height: 840px;
+    width: 100%;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.portfolio-item_big {
+    /* max-height: 1020px; */
+    /* aspect-ratio: 1920/1020; */
+    height: 1020px;
+}
+
+.portfolio-item-pic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.portfolio-item-pic::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.20) 50%, rgba(0, 0, 0, 0.00) 100%);
+}
+
+.portfolio-item-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%);
+    transition: 0.6s;
+}
+
+.portfolio-item:hover .portfolio-item-pic img {
+    scale: 1.1;
+    filter: grayscale(0%);
+}
+
+.portfolio-item .container_fluid {
+    height: 100%;
+    /* height: -webkit-fill-available; */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-item-top {
+    display: flex;
+    justify-content: space-between;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 3.6px;
+    text-align: right;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: 0.6s;
+}
+
+.portfolio-item-top span:first-child {
+    text-align: left;
+}
+
+.portfolio-item-top span:last-child {
+    text-align: right;
+}
+
+.portfolio-item:hover .portfolio-item-top {
+    opacity: 1;
+}
+
+.portfolio-item-num {
+    color: rgba(255, 255, 255, 0.20);
+    font-family: "SF Pro Text";
+    font-size: 72px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 72px;
+    position: absolute;
+    right: 0;
+    bottom: 0px;
+}
+
+.portfolio-item-cont {
+    margin-top: auto;
+    transform: translateY(50px);
+    transition: 0.6s;
+}
+
+.portfolio-item:hover .portfolio-item-cont {
+    transform: translateY(0px);
+}
+
+.portfolio-item-cont h3 {
+    align-self: stretch;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 128px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 108.8px;
+    letter-spacing: -3.2px;
+}
+
+.portfolio-item-cont-text {
+    margin-top: 50px;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    max-width: 700px;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+.portfolio-item:hover .portfolio-item-cont-text {
+    opacity: 1;
+}
+
+.portfolio-item-cont-list {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-family: "SF Pro Text";
+    color: #FFF;
+    max-width: 672px;
+    width: 100%;
+    gap: 20px;
+    opacity: 0;
+    transition: 0.6s;
+}
+
+.portfolio-item:hover .portfolio-item-cont-list {
+    opacity: 1;
+}
+
+.portfolio-item-cont-list span {
+    width: calc(50% - 10px);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.portfolio-item-cont-list span::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #D65000;
+}
+
+.team {
+    padding: 128px 0;
+    background: #FAFAFA;
+}
+
+.team-row {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 82px;
+}
+
+.team-item {
+    width: calc(100% / 3 - 21.5px);
+}
+
+.team-item:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.team-item:nth-child(3) {
+    transition-delay: 0.24s;
+}
+
+.team-item:nth-child(4) {
+    transition-delay: 0.36s;
+}
+
+.team-item-num {
+    color: #A1A1A1;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+.team-item-pic {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+}
+
+.team-item-pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: 0.3s;
+}
+
+.team-item:hover .team-item-pic img {
+    scale: 1.1;
+}
+
+.team-item-name {
+    margin-top: 24px;
+    align-self: stretch;
+    color: #0A0A0A;
+    font-family: "SF Pro Text";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 28px;
+    margin-bottom: 8px;
+}
+
+.team-item-pos {
+    align-self: stretch;
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+}
+
+.faq {
+    padding: 128px 0;
+}
+
+.container_faq {
+    max-width: 936px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.faq-row {
+    margin-top: 64px;
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-item {
+    box-sizing: border-box;
+    border-top: 1px solid #E5E5E5;
+    height: 96px;
+    overflow: hidden;
+    transition: height 0.3s ease, opacity 0.7s ease, transform 0.7s ease;
+    cursor: pointer;
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.faq-item-top {
+    min-height: 96px;
+    padding: 32px 0;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.faq-item-top-title {
+    flex: 1;
+    color: #171717;
+    font-family: "SF Pro Text";
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 32px;
+    overflow-wrap: anywhere;
+    transition: 0.3s;
+}
+
+.faq-item:hover .faq-item-top-title {
+    color: #D65000;
+}
+
+.faq-item-top-btn {
+    border-radius: 16777200px;
+    border: 1px solid #D4D4D4;
+    min-width: 32px;
+    max-width: 32px;
+    flex-shrink: 0;
+    height: 32px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+.faq-item:hover .faq-item-top-btn {
+    background-color: #D65000;
+    border-color: #D65000;
+}
+
+.faq-item-top-btn:after {
+    content: '+';
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    display: flex;
+    transition: 0.3s;
+}
+
+.faq-item:hover .faq-item-top-btn:after {
+    color: #fff;
+}
+
+.faq-item.active .faq-item-top-btn:after {
+    content: '–';
+}
+
+.faq-item-text {
+    padding-bottom: 32px;
+    color: #525252;
+    font-family: "SF Pro Text";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+    max-width: 872px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.faq-item.active .faq-item-text {
+    opacity: 1;
+}
+
+.faq-item-text p {
+    margin: 0;
+}
+
+.footer {
+    padding: 128px 0;
+    background: #000;
+}
+
+.footer .container {
+    display: flex;
+    gap: 96px;
+}
+
+.footer-cont {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 478px;
+    min-width: 478px;
+}
+
+.footer-cont-title {
+    align-self: stretch;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 72px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 90px;
+    letter-spacing: -1.8px;
+}
+
+.footer-cont-title span {
+    color: #D65000;
+}
+
+.footer-cont a {
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    box-sizing: border-box;
+    border-radius: 16777200px;
+    background: #D65000;
+    width: fit-content;
+}
+
+.footer-cont a:hover {
+    background: #b84400;
+}
+
+.footer-add {
+    display: flex;
+    gap: 48px;
+    width: 100%;
+}
+
+.footer-add-item {
+    width: calc(50% - 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-add-item-title {
+    align-self: stretch;
+    color: #A1A1A1;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.footer-add-item a {
+    align-self: stretch;
+    color: #FFF;
+    font-family: "SF Pro Text";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.footer-add-item a:hover {
+    color: #D65000;
+}
+
+.footer-bot {
+    border-top: 1px solid #262626;
+    margin-top: 96px;
+    padding-top: 48px;
+    width: 100%;
+    color: #A1A1A1;
+    font-family: "SF Pro Text";
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-bot span:last-child {
+    color: #737373;
+    font-family: "SF Pro Text";
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+    letter-spacing: 3.6px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 1600px) {
+    .container_fluid {
+        max-width: 1320px;
+    }
+
+    .portfolio-item {
+        height: 630px;
+    }
+
+    .portfolio-item_big {
+        height: 765px;
+    }
+
+    .header nav {
+        margin-left: 64px;
+    }
+}
+
+@media (max-width: 1279px) {
+    .footer .container {
+        gap: 48px;
+    }
+
+    .header nav {
+        margin-left: 64px;
+    }
+}
+
+@media (max-width: 1024px) {
+
+}
+
+@media (max-width: 1023px) {
+    .container, .container_fluid {
+        padding: 0 24px;
+    }
+
+    body._menu-open {
+        overflow: hidden;
+    }
+
+    .header {
+        height: 80px;
+    }
+
+    .header._wt {
+        background-color: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header._wt .header-logo {
+        background-color: #D65000;
+    }
+
+    /* .header-logo:hover {
+        background-color: #D65000;
+    } */
+
+    .header._menu-open {
+        color: #000;
+        background-color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header._menu-open .header-logo {
+        background-color: #D65000;
+    }
+
+    .header .container_fluid {
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header-logo {
+        margin-top: 0;
+        height: 48px;
+    }
+
+    .header-burger {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .header-burger span {
+        width: 100%;
+        height: 3px;
+        background-color: #fff;
+        display: block;
+        transition: 0.3s;
+    }
+
+    .header._menu-open .header-burger span {
+        background-color: #0A0A0A;
+    }
+
+    .header._wt .header-burger span {
+        background-color: #0A0A0A;
+    }
+
+    .header._menu-open .header-burger span:first-child {
+        transform: translateY(5px) rotate(45deg);
+    }
+
+    .header._menu-open .header-burger span:last-child {
+        transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .header nav {
+        position: fixed;
+        top: 80px;
+        right: 0;
+        left: 0;
+        min-height: calc(100vh - 80px);
+        padding: 48px 20px;
+        box-sizing: border-box;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 28px;
+        color: #000;
+        background-color: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        font-size: 42px;
+        line-height: 46px;
+        text-align: left;
+        transform: translateY(-16px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .header._menu-open nav {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .banner {
+        max-height: none;
+        min-height: 400px;
+        height: 100svh;
+    }
+
+    @supports (height: 100dvh) {
+        .banner {
+            height: 100dvh;
+        }
+    }
+
+    @supports (padding: max(0px)) {
+        .banner {
+            min-height: calc(100svh + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+        }
+    }
+
+    @supports (height: 100dvh) and (padding: max(0px)) {
+        .banner {
+            min-height: calc(100dvh + env(safe-area-inset-top) + env(safe-area-inset-bottom));
+        }
+    }
+
+    .banner-cont h1 {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 60px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 54px;
+        letter-spacing: -1.5px;
+    }
+
+    .banner-bot {
+        gap: 30px;
+    }
+
+    .banner-bot-text {
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 28px;
+    }
+
+    .banner-bot-link {
+        padding: 16px 20px;
+    }
+
+    .about {
+        padding: 64px 0;
+    }
+
+    .about .container {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .about-side-pic {
+        width: 100%;
+        height: 477px;
+    }
+
+    .about-side-cont h2 {
+        align-self: stretch;
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 36px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 45px;
+    }
+
+    .services {
+        margin-top: 64px;
+    }
+
+    .title {
+        align-self: stretch;
+        color: #D65000;
+        font-family: "SF Pro Text";
+        font-size: 60px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 60px;
+    }
+
+    .services-item-main-title {
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 30px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 36px;
+    }
+
+    .services-item:hover {
+        max-height: 140px;
+        border-color: #E5E5E5;
+    }
+
+    .services-item:hover .services-item-main-num {
+        color: #A1A1A1;
+    }
+
+    .services-item:hover .services-item-main-title {
+        color: #0A0A0A;
+    }
+
+    .services-item:hover .services-item-main-icon {
+        background-color: transparent;
+        border-color: #D4D4D4;
+    }
+
+    .services-item:hover .services-item-main-icon img {
+        display: flex;
+    }
+
+    .services-item:hover .services-item-main-icon img.active {
+        display: none;
+    }
+
+    .services-item:hover .services-item-main-plus {
+        background-color: transparent;
+        border-color: #D4D4D4;
+        color: #737373;
+        transform: rotate(0deg);
+    }
+
+    .services-item:hover .services-item-text {
+        opacity: 0;
+    }
+
+    .services-item._active {
+        max-height: 520px;
+        border-color: #D65000;
+    }
+
+    .services-item._active .services-item-main-num,
+    .services-item._active .services-item-main-title {
+        color: #D65000;
+    }
+
+    .services-item._active .services-item-main-icon {
+        background-color: #D65000;
+        border-color: #D65000;
+    }
+
+    .services-item._active .services-item-main-icon img {
+        display: none;
+    }
+
+    .services-item._active .services-item-main-icon img.active {
+        display: flex;
+    }
+
+    .services-item._active .services-item-main-plus {
+        background-color: #D65000;
+        border-color: #D65000;
+        color: #fff;
+        transform: rotate(45deg);
+    }
+
+    .services-item._active .services-item-text {
+        opacity: 1;
+    }
+
+    .portfolio {
+        margin-top: 64px;
+    }
+
+    .portfolio-item {
+        height: calc(100vh - 80px);
+        padding: 24px 0;
+        min-height: 400px;
+        /* max-height: 400px; */
+    }
+
+    .portfolio-item:hover .portfolio-item-pic img {
+        scale: 1;
+        filter: grayscale(100%);
+    }
+
+    .portfolio-item:hover .portfolio-item-top {
+        opacity: 0.7;
+    }
+
+    .portfolio-item:hover .portfolio-item-cont {
+        transform: translateY(50px);
+    }
+
+    .portfolio-item:hover .portfolio-item-cont-text,
+    .portfolio-item:hover .portfolio-item-cont-list {
+        opacity: 0;
+    }
+
+    .portfolio-item._active .portfolio-item-pic img {
+        scale: 1.1;
+        filter: grayscale(0%);
+    }
+
+    .portfolio-item._active .portfolio-item-top {
+        opacity: 1;
+    }
+
+    .portfolio-item._active .portfolio-item-cont {
+        transform: translateY(0);
+    }
+
+    .portfolio-item._active .portfolio-item-cont-text,
+    .portfolio-item._active .portfolio-item-cont-list {
+        opacity: 1;
+    }
+
+    .portfolio-item-cont {
+        margin-bottom: 50px;
+    }
+
+    .portfolio-item-cont h3 {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 60px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 51px;
+        letter-spacing: -1.5px;
+    }
+
+    .banner-pic img {
+        display: none;
+    }
+
+    .banner-pic img.mob {
+        display: flex;
+    }
+
+    .portfolio-item-num {
+        right: 24px;
+        color: rgba(255, 255, 255, 0.20);
+        font-family: "SF Pro Text";
+        font-size: 60px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 60px;
+    }
+
+    .team {
+        padding: 64px 0;
+    }
+
+    .team-row {
+        gap: 48px;
+    }
+
+    .team-item {
+        width: calc(100% / 2 - 24px);
+    }
+
+    .faq {
+        padding: 64px 0;
+    }
+
+    .faq-item-top-title {
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 20px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 28px;
+    }
+
+    .footer {
+        padding: 64px 0;
+        padding-bottom: 96px;
+    }
+
+    .footer-cont {
+        max-width: 272px;
+        min-width: 272px;
+    }
+
+    .footer-cont-title {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 60px;
+        letter-spacing: -1.2px;
+    }
+}
+
+@media (max-width: 767px) {
+    .container, .container_fluid {
+        padding: 0 16px;
+    }
+
+    .header {
+        height: 64px;
+    }
+
+    .header nav {
+        top: 64px;
+    }
+
+    .banner-top {
+        margin-bottom: 32px;
+    }
+
+    .banner-cont {
+        margin-bottom: 64px;
+    }
+
+    .banner-cont h1 {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: clamp(24px, 13vw, 48px);
+        font-style: normal;
+        font-weight: 600;
+        line-height: 43.2px;
+        letter-spacing: -1.2px;
+    }
+
+    .banner-bot {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    .banner-bot-text {
+        font-size: 16px;
+    }
+
+    .banner-bot-link {
+        padding: 12px 20px;
+    }
+
+    .about-side-cont h2 {
+        align-self: stretch;
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 30px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 37.5px;
+    }
+
+    .about-side-cont-bot {
+        gap: 24px;
+        flex-direction: column;
+    }
+
+    .about-side-cont-bot-item {
+        width: 100%;
+    }
+
+    .header nav {
+        align-self: stretch;
+        color: #525252;
+        font-family: "SF Pro Text";
+        font-size: 26px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 26px;
+    }
+
+    .title {
+        align-self: stretch;
+        color: #D65000;
+        font-family: "SF Pro Text";
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 48px;
+    }
+
+    .services-cont {
+        margin-top: 48px;
+    }
+
+    .services-item {
+        position: relative;
+        padding: 40px 0 24px;
+    }
+
+    .services-item-main {
+        gap: 16px;
+    }
+
+    .services-item-main-icon {
+        max-width: 40px;
+        min-width: 40px;
+    }
+
+    .services-item-main-title {
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 32px;
+    }
+
+    .services-item-main-plus {
+        position: absolute;
+        top: 5px;
+        right: 0;
+    }
+
+    .services-item-chip {
+        margin-left: 0;
+        align-self: stretch;
+        color: #737373;
+        font-family: "SF Pro Text";
+        font-size: 14px;
+        font-style: italic;
+        font-weight: 400;
+        line-height: 20px;
+    }
+
+    /* .services-item:hover {
+        max-height: 170px;
+    }
+
+    .services-item._active {
+        max-height: 500px;
+    } */
+
+    .services-item-text {
+        margin-left: 0;
+        font-size: 16px;
+    }
+
+    .portfolio {
+        
+    }
+
+    .portfolio .container {
+        flex-direction: column;
+    }
+
+    .portfolio-item {
+        padding: 16px 0;
+        height: calc(100vh - 64px);
+    }
+
+    .portfolio-item-cont h3 {
+        font-size: 36px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 48px; /* 100% */
+    }
+
+    .portfolio-item-cont-text {
+        margin-top: 26px;
+    }
+
+    .portfolio-item-cont-text {
+        font-size: 16px;
+    }
+
+    .portfolio-item-num {
+        color: rgba(255, 255, 255, 0.20);
+        font-family: "SF Pro Text";
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 36px;
+    }
+
+    .team-row {
+        margin-top: 48px;
+        gap: 32px;
+    }
+
+    .team-item {
+        width: 100%;
+    }
+
+    .team-item-name {
+        align-self: stretch;
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 28px;
+        margin-top: 14px;
+        margin-bottom: 8px;
+    }
+
+    .team-item-pos br {
+        display: none;
+    }
+
+    .faq-row {
+        margin-top: 48px;
+    }
+
+    .faq-item-top {
+        padding: 24px 0;
+        gap: 24px;
+    }
+
+    .faq-item-top-title {
+        color: #0A0A0A;
+        font-family: "SF Pro Text";
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 28px;
+    }
+
+    .footer {
+
+    }
+
+    .footer .container {
+        flex-direction: column;
+    }
+
+    .footer-cont {
+        max-width: 100%;
+        min-width: 0;
+        gap: 24px;
+    }
+
+    .footer-cont-title {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 36px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 45px;
+        letter-spacing: -0.9px;
+        max-width: 200px;
+    }
+
+    .footer-cont a {
+        padding: 12px 24px;
+    }
+
+    .footer .container {
+        gap: 32px;
+    }
+
+    .footer-add {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .footer-add-item {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .footer-add-item a {
+        align-self: stretch;
+        color: #FFF;
+        font-family: "SF Pro Text";
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 433;
+        line-height: 24px;
+    }
+
+    .footer-add-item-title {
+        margin-bottom: 4px;
+    }
+
+    .footer-bot {
+        margin-top: 64px;
+        padding-top: 32px;
+        flex-direction: column;
+    }
+}
